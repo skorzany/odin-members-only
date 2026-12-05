@@ -1,0 +1,11 @@
+<%- include('./partials/header.ejs') %>
+<main>
+  <%- include('./partials/validationErrors.ejs') %>
+  <p>Current status: <i>your status</i></p>
+  <form action="/status" method="POST">
+    <label for="secret">Enter secret*:</label>
+    <input type="password" id="secret" name="secret" required />
+    <button type="submit">Change membership status</button>
+  </form>
+</main>
+<%- include('./partials/footer.ejs') %>

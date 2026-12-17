@@ -1,9 +1,22 @@
 <%- include('./partials/header.ejs') %>
 <main>
-  <div>
-    <a href="/new">New message</a>
-    <a href="/status">Change your member status</a>
-  </div>
-  <ol reversed></ol>
+  <% if (locals.currentUser) { %>
+    <div>
+      <a href="/new">New message</a>
+      <a href="/status">Change your member status</a>
+    </div>
+  <% } %>
+  <%- include('./partials/validationErrors.ejs') %>
+  <% if (locals.messages && messages.length) { %>
+    <ol>
+      <% messages.forEach(msgObj => { %>
+        <li>
+          <%- include('./partials/message.ejs', { msgObj }) %>
+        </li>
+      <% }); %>
+    </ol>
+  <% } else { %>
+    <p>No messages. Be the first one to post!</p>
+  <% } %>
 </main>
 <%- include('./partials/footer.ejs') %>

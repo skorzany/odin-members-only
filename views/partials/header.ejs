@@ -5,22 +5,27 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="/css/reset.css">
     <link rel="stylesheet" href="/css/app.css">
-    <title>Page Title</title>
+    <title><%= locals.pageTitle %></title>
   </head>
   <body>
     <header>
       <h1><a href="/">Exclusive Message Club</a></h1>
       <nav>
         <ul>
-          <li>
-            <a href="/register">Sign Up</a>
-          </li>
-          <li>
-            <a href="/login">Log In</a>
-          </li>
-          <li>
-            <a href="/logout">Log Out</a>
-          </li>
+          <% if (!locals.currentUser) { %>
+            <li>
+              <a href="/register">Sign Up</a>
+            </li>
+            <li>
+              <a href="/login">Log In</a>
+            </li>
+          <% } else { %>
+            <li>
+              <form action="/logout", method="POST">
+                <button type="submit">Log Out</button>
+              </form>
+            </li>
+          <% } %>
         </ul>
       </nav>
     </header>

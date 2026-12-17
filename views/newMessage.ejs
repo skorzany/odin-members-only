@@ -11,21 +11,20 @@
       maxlength="40"
       autocomplete="off"
       placeholder="Title"
-      value=""
+      value="<%= locals.title ?? '' %>"
       required
     />
     <label for="content">Message content*:</label>
-    <input
-      type="text"
+    <textarea
       id="content"
       name="content"
       minlength="5"
       maxlength="255"
       autocomplete="off"
-      placeholder="..."
-      value=""
+      placeholder="Content"
+      value="<%= locals.content ?? '' %>"
       required
-    />
+    ></textarea>
     <button type="submit">Add message</button>
   </form>
 </main>

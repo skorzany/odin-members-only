@@ -11,7 +11,7 @@
       maxlength="254"
       autocomplete="off"
       placeholder="E-mail"
-      value=""
+      value="<%= locals.username ?? '' %>"
       required
     />
     <label for="firstName">First name*:</label>
@@ -23,7 +23,7 @@
       maxlength="40"
       autocomplete="off"
       placeholder="First name"
-      value=""
+      value="<%= locals.firstName ?? '' %>"
       required
     />
     <label for="lastName">Last name*:</label>
@@ -35,7 +35,7 @@
       maxlength="40"
       autocomplete="off"
       placeholder="Last name"
-      value=""
+      value="<%= locals.lastName ?? '' %>"
       required
     />
     <label for="password">Password*:</label>

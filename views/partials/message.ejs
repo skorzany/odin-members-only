@@ -1,10 +1,8 @@
+<% const addedDate = new Date(msgObj.added); %>
 <article>
-    <header>
-        <h2>Message title</h2>
-        <div>
-            <span>FirstName LastName (E-mail)</span>
-            <time datetime="full ISO 8601 string">Post date</time>
-        </div>
-    </header>
-    <p>Message content</p>
+  <h2><%= msgObj.title %></h2>
+  <p><%= msgObj.content %></p>
+  <footer>
+    Posted on <time datetime="<%= addedDate.toISOString() %>"><%= addedDate.toLocaleString() %></time> by: <%= `${msgObj.first_name} ${msgObj.last_name} (${msgObj.email})` %>
+  </footer>
 </article>

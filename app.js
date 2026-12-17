@@ -1,8 +1,11 @@
-import { loadEnvFile } from 'node:process';
+import './config/env.js';
+import './config/passport.js';
 
 import express from 'express';
+import session from 'express-session';
+import passport from 'passport';
 
-loadEnvFile();
+import appRouter from './routes/appRouter.js';
 
 const app = express();
 const PORT = process.env.PORT || 8080;
@@ -13,7 +16,20 @@ app.use(express.static(`${import.meta.dirname}/public`));
 app.use(express.urlencoded({ extended: true }));
 app.get('/favicon.ico', (req, res) => res.status(204).end());
 
-app.get('/', (req, res, next) => res.send('Hello, world!'));
+app.use(
+  session({
+    secret: process.env.SECRET,
+    resave: false,
+    saveUninitialized: false,
+  }),
+);
+app.use(passport.session());
+app.use((req, res, next) => {
+  res.locals.currentUser = req.user;
+  next();
+});
+
+app.use('/', appRouter);
 
 app.use((req, res, next) => {
   const error = new Error('Not found.');

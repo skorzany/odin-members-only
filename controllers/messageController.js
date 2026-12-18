@@ -4,33 +4,28 @@ import * as messageService from '../services/messageService.js';
 
 // ===== CREATE =====
 export const messageCreateGet = (req, res, next) => {
-  if (req.user)
-    return res.render('newMessage', { pageTitle: 'Add new message' });
-  res.redirect('/login');
+  return res.render('newMessage', { pageTitle: 'Add new message' });
 };
 
 export const messageCreatePost = async (req, res, next) => {
-  if (req.user) {
-    const validUserInput = matchedData(req);
-    const errors = validationResult(req);
-    if (!errors.isEmpty()) {
-      return res.status(400).render('newMessage', {
-        pageTitle: 'Add new message',
-        errors: errors.array(),
-        ...validUserInput,
-      });
-    }
-    try {
-      await messageService.createMessage({
-        user_id: req.user.id,
-        ...validUserInput,
-      });
-      return res.redirect('/');
-    } catch (error) {
-      return next(error);
-    }
+  const validUserInput = matchedData(req);
+  const errors = validationResult(req);
+  if (!errors.isEmpty()) {
+    return res.status(400).render('newMessage', {
+      pageTitle: 'Add new message',
+      errors: errors.array(),
+      ...validUserInput,
+    });
   }
-  res.redirect('/login');
+  try {
+    await messageService.createMessage({
+      user_id: req.user.id,
+      ...validUserInput,
+    });
+    return res.redirect('/');
+  } catch (error) {
+    return next(error);
+  }
 };
 
 // ===== READ =====

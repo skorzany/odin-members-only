@@ -1,5 +1,6 @@
 import { Router } from 'express';
 
+import * as auth from '../middleware/auth.js';
 import * as messageController from '../controllers/messageController.js';
 import * as userController from '../controllers/userController.js';
 import * as messageValidators from '../middleware/messageValidators.js';
@@ -11,27 +12,44 @@ appRouter.get('/', messageController.messageReadAllGet);
 
 appRouter
   .route('/register')
-  .get(userController.userCreateGet)
-  .post(userValidators.validateRegister, userController.userCreatePost);
+  .get(auth.redirectUser('/'), userController.userCreateGet)
+  .post(
+    auth.redirectUser('/'),
+    userValidators.validateRegister,
+    userController.userCreatePost,
+  );
 
 appRouter
   .route('/login')
-  .get(userController.userLoginGet)
-  .post(userValidators.validateLogin, userController.userLoginPost);
+  .get(auth.redirectUser('/'), userController.userLoginGet)
+  .post(
+    auth.redirectUser('/'),
+    userValidators.validateLogin,
+    userController.userLoginPost,
+  );
 
-appRouter.post('/logout', userController.userLogoutPost);
+appRouter.post(
+  '/logout',
+  auth.redirectGuest('/'),
+  userController.userLogoutPost,
+);
 
 appRouter
   .route('/new')
-  .get(messageController.messageCreateGet)
+  .get(auth.redirectGuest('/login'), messageController.messageCreateGet)
   .post(
+    auth.redirectGuest('/login'),
     messageValidators.validateCreateMessage,
     messageController.messageCreatePost,
   );
 
 appRouter
   .route('/status')
-  .get(userController.userStatusGet)
-  .post(userValidators.validateStatusChange, userController.userStatusPost);
+  .get(auth.redirectGuest('/login'), userController.userStatusGet)
+  .post(
+    auth.redirectGuest('/login'),
+    userValidators.validateStatusChange,
+    userController.userStatusPost,
+  );
 
 export default appRouter;

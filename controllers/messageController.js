@@ -40,4 +40,25 @@ export const messageReadAllGet = async (req, res, next) => {
 };
 
 // ===== UPDATE ===== - unused
-// ===== DELETE ===== - unused
+// ===== DELETE =====
+export const messageDeletePost = async (req, res, next) => {
+  if (!req.user.admin_rights) return res.redirect('/');
+  const errors = validationResult(req);
+  if (!errors.isEmpty()) {
+    try {
+      return res.status(400).render('index', {
+        pageTitle: 'Exclusive Message Club',
+        errors: errors.array(),
+        messages: await messageService.getAllMessages(req.user),
+      });
+    } catch (error) {
+      return next(error);
+    }
+  }
+  try {
+    await messageService.deleteMessage(req.params.messageId);
+    res.redirect('/');
+  } catch (error) {
+    next(error);
+  }
+};

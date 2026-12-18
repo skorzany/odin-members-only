@@ -35,6 +35,8 @@ export const validateRegister = [
 
   validateFirstLastName('lastName', CONSTRAINTS.NAME),
 
+  body('admin').default(false).toBoolean(),
+
   body('password')
     .notEmpty()
     .withMessage('Enter password.')

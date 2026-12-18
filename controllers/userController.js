@@ -9,7 +9,8 @@ export const userCreateGet = (req, res, next) => {
 };
 
 export const userCreatePost = async (req, res, next) => {
-  const { password, passwordConfirm, ...validUserInput } = matchedData(req);
+  const { admin, password, passwordConfirm, ...validUserInput } =
+    matchedData(req);
   const errors = validationResult(req);
   if (!errors.isEmpty()) {
     return res.status(400).render('register', {
@@ -19,7 +20,7 @@ export const userCreatePost = async (req, res, next) => {
     });
   }
   try {
-    await userService.createUser({ ...validUserInput, password });
+    await userService.createUser({ ...validUserInput, admin, password });
     res.redirect('/login');
   } catch (error) {
     next(error);

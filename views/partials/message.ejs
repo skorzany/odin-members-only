@@ -4,5 +4,10 @@
   <p><%= msgObj.content %></p>
   <footer>
     Posted on <time datetime="<%= addedDate.toISOString() %>"><%= addedDate.toLocaleString() %></time> by: <%= `${msgObj.first_name} ${msgObj.last_name} (${msgObj.email})` %>
+    <% if (locals.currentUser && currentUser.admin_rights) { %>
+      <form action="/delete/<%= msgObj.id %>" method="POST">
+        <button type="submit" onclick="return confirm('Are you sure?')">Delete</button>
+      </form>
+    <% } %>
   </footer>
 </article>

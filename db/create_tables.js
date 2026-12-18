@@ -14,6 +14,7 @@ const TABLES = [
       first_name VARCHAR ( 40 ) NOT NULL,
       last_name VARCHAR ( 40 ) NOT NULL,
       club_member BOOLEAN NOT NULL DEFAULT false,
+      admin_rights BOOLEAN NOT NULL DEFAULT false,
       password TEXT NOT NULL
     )`,
   },

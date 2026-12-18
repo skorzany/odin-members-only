@@ -1,8 +1,8 @@
 import { Router } from 'express';
 
-import * as auth from '../middleware/auth.js';
 import * as messageController from '../controllers/messageController.js';
 import * as userController from '../controllers/userController.js';
+import * as auth from '../middleware/auth.js';
 import * as messageValidators from '../middleware/messageValidators.js';
 import * as userValidators from '../middleware/userValidators.js';
 
@@ -51,5 +51,12 @@ appRouter
     userValidators.validateStatusChange,
     userController.userStatusPost,
   );
+
+appRouter.post(
+  '/delete/:messageId',
+  auth.redirectGuest('/'),
+  messageValidators.validateDeleteMessage,
+  messageController.messageDeletePost,
+);
 
 export default appRouter;

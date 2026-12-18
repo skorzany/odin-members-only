@@ -1,10 +1,16 @@
 import pool from './pool.js';
 
 // ===== CREATE =====
-export async function addUser({ email, first_name, last_name, password }) {
+export async function addUser({
+  email,
+  first_name,
+  last_name,
+  admin_rights,
+  password,
+}) {
   await pool.query(
-    'INSERT INTO users (email, first_name, last_name, password) VALUES ($1, $2, $3, $4);',
-    [email, first_name, last_name, password],
+    'INSERT INTO users (email, first_name, last_name, admin_rights, password) VALUES ($1, $2, $3, $4, $5);',
+    [email, first_name, last_name, admin_rights, password],
   );
 }
 

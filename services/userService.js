@@ -11,6 +11,7 @@ export const createUser = async (userData) => {
     email: userData.username,
     first_name: userData.firstName,
     last_name: userData.lastName,
+    admin_rights: userData.admin,
     password: await bcrypt.hash(userData.password, SALT_LENGTH),
   };
   console.log(`${PREFIX} Add user: "${newUser.email}"...`);

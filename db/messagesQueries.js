@@ -11,7 +11,8 @@ export async function addMessage({ user_id, title, content }) {
 // ===== READ =====
 export async function getAllMessages() {
   const { rows } = await pool.query(`
-    SELECT title
+    SELECT messages.id
+           ,title
            ,content
            ,added
            ,user_id
@@ -26,5 +27,15 @@ export async function getAllMessages() {
   return rows;
 }
 
+export async function getMessage(messageId) {
+  const { rows } = await pool.query('SELECT 1 FROM messages WHERE id = $1;', [
+    messageId,
+  ]);
+  return rows[0] ?? null;
+}
+
 // ===== UPDATE ===== - unused
-// ===== DELETE ===== - unused
+// ===== DELETE =====
+export async function deleteMessage(messageId) {
+  await pool.query('DELETE FROM messages WHERE id = $1;', [messageId]);
+}

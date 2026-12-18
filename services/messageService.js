@@ -22,7 +22,12 @@ export const getAllMessages = async (userData) => {
   }
   console.log(`${PREFIX} Cache read.`);
   return cache.values.map((msgObj) => {
-    if (userData.club_member || userData.id === msgObj.user_id) return msgObj;
+    if (
+      userData.admin_rights ||
+      userData.club_member ||
+      userData.id === msgObj.user_id
+    )
+      return msgObj;
     return {
       ...msgObj,
       email: MASKED_VALUE,
@@ -32,5 +37,16 @@ export const getAllMessages = async (userData) => {
   });
 };
 
+export const getMessage = async (messageId) => {
+  console.log(`${PREFIX} Search for message with id: ${messageId}...`);
+  return await db.getMessage(messageId);
+};
+
 // ===== UPDATE ===== - unused
-// ===== DELETE ===== - unused
+// ===== DELETE =====
+export const deleteMessage = async (messageId) => {
+  console.log(`${PREFIX} Delete message with id: ${messageId}...`);
+  await db.deleteMessage(messageId);
+  cache.values = null;
+  console.log(`${PREFIX} Cache clear.`);
+};

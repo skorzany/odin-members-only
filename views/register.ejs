@@ -1,7 +1,7 @@
 <%- include('./partials/header.ejs') %>
 <main>
   <%- include('./partials/validationErrors.ejs') %>
-  <form action="/register" method="POST">
+  <form class="hamburger" action="/register" method="POST">
     <label for="username">E-mail*:</label>
     <input
       type="email"
@@ -62,8 +62,9 @@
       value=""
       required
     />
-    <label for="admin">Admin privileges:</label>
-    <input type="checkbox" id="admin" name="admin" />
+    <label for="admin"
+      >Admin privileges:<input type="checkbox" id="admin" name="admin"
+    /></label>
     <button type="submit">Create account</button>
   </form>
 </main>

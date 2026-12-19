@@ -22,6 +22,7 @@
           <% } else { %>
             <li>
               <form action="/logout", method="POST">
+                <p><%= currentUser.email %></p>
                 <button type="submit">Log Out</button>
               </form>
             </li>

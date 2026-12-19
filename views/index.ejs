@@ -1,7 +1,7 @@
 <%- include('./partials/header.ejs') %>
 <main>
   <% if (locals.currentUser) { %>
-    <div>
+    <div class="userControls">
       <a href="/new">New message</a>
       <a href="/status">Change your member status</a>
     </div>
@@ -16,7 +16,7 @@
       <% }); %>
     </ol>
   <% } else { %>
-    <p>No messages. Be the first one to post!</p>
+    <p class="placeholder">No messages.<br/>Be the first one to post!</p>
   <% } %>
 </main>
 <%- include('./partials/footer.ejs') %>
